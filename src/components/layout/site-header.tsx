@@ -9,7 +9,7 @@ import { AccountNav, AccountNavFallback } from "./account-nav";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
-/** Pages de contenu gratuites, mises en avant sur la deuxième ligne de l'en-tête. */
+/** Pages de contenu gratuites, dans la barre de l'en-tête, juste après le logo. */
 const CONTENT_LINKS = [
   { href: "/modeles", label: "templates" },
   { href: "/conseils", label: "guides" },
@@ -25,8 +25,35 @@ export function SiteHeader() {
       className="border-b border-border bg-background"
       style={{ viewTransitionName: "site-header" }}
     >
-      <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4 lg:h-20">
+      <div className="container-page flex h-16 items-center gap-2 sm:gap-4 lg:h-20">
         <Logo />
+        {/* Liens affichés seulement si l'espace libre entre le logo et la navigation les contient
+            (il dépend de la langue et du compte connecté) ; sinon, ils restent dans le pied de
+            page. « Conseils » : seulement dans les langues qui ont des articles. */}
+        <nav
+          aria-label={t("resources")}
+          // Marge intérieure : le contour de focus des liens n'est pas rogné.
+          className="@container min-w-0 flex-1 overflow-hidden p-1"
+        >
+          <ul className="hidden items-center gap-1 @min-[25rem]:flex">
+            {CONTENT_LINKS.filter(
+              (link) =>
+                link.href !== "/conseils" || GUIDE_LOCALES.includes(locale),
+            ).map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={cn(
+                    buttonVariants({ variant: "ghost" }),
+                    "px-3 font-normal",
+                  )}
+                >
+                  {t(link.label)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav
           aria-label={t("main")}
           className="flex items-center gap-1 lg:gap-2 lg:[&_a]:text-lg lg:[&_button]:text-lg"
@@ -54,28 +81,6 @@ export function SiteHeader() {
           </Link>
         </nav>
       </div>
-      {/* Deuxième ligne, sur tous les écrans : la première est déjà pleine en allemand ou une fois
-          connecté. « Conseils » : seulement dans les langues qui ont des articles. */}
-      <nav aria-label={t("resources")} className="container-page pb-2">
-        <ul className="-ml-2 flex flex-wrap gap-x-1 sm:-ml-3">
-          {CONTENT_LINKS.filter(
-            (link) =>
-              link.href !== "/conseils" || GUIDE_LOCALES.includes(locale),
-          ).map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={cn(
-                  buttonVariants({ variant: "ghost" }),
-                  "px-2 text-sm font-normal whitespace-nowrap sm:px-3 sm:text-base",
-                )}
-              >
-                {t(link.label)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }

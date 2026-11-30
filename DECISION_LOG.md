@@ -6,23 +6,32 @@
 
 ---
 
-## ADR-054 — Liens de contenu sur une deuxième ligne de l'en-tête
+## ADR-054 — Liens de contenu dans la barre de l'en-tête, s'il y a la place
 
 - **Date** : 30/11/2026
-- **Statut** : Accepté
-- **Décideur** : Claude (rôle design), sur la demande « ajoute ces boutons sur la navbar »
-  (Modèles de CV, Conseils, Test ATS gratuit)
-- **Contexte** : mesuré à 1280 px, la première ligne déborde déjà de 161 px en allemand avec ces
-  liens, et un compte connecté y ajoute « Mes CV », le solde et « Mon compte ».
-- **Décision** : une deuxième ligne sous le logo, sur tous les écrans, avec sa propre
-  navigation (« Ressources »). Texte normal, plus petit sur mobile. Les liens passent à la ligne
-  plutôt que de déborder. « Conseils » seulement dans les langues qui ont des articles.
+- **Statut** : Accepté (la deuxième ligne d'abord livrée a été refusée par l'utilisateur : les
+  liens vont dans la barre, entre le logo et « Tarifs »)
+- **Décideur** : l'utilisateur (emplacement) et Claude (comportement selon la place)
+- **Contexte** : la place libre dans la barre dépend de la langue et du compte. Mesuré pour les
+  trois liens : 396 px en français, 409 px en allemand, 284 à 295 px dans les autres langues.
+  Avec ces liens, la barre déborde de 161 px en allemand à 1280 px.
+- **Décision** :
+  - Modèles de CV, Conseils et Test ATS gratuit juste après le logo, en texte normal ;
+  - affichés seulement quand l'espace libre atteint 25rem (400 px). Une requête de conteneur
+    le mesure, donc sans script : rien ne déborde, quels que soient la langue et le compte ;
+  - sinon, ils restent dans le pied de page, comme « Tarifs » sur mobile ;
+  - « Conseils » seulement dans les langues qui ont des articles.
+- **Mesuré** :
+  - visiteur : dès 1280 px en français, anglais et italien ; dès 1366 px en espagnol ; dès
+    1440 px en allemand ;
+  - administrateur : dès 1366 px en français ;
+  - compte utilisateur connecté (« Mes CV », solde, « Mon compte ») : seulement sur grand écran,
+    vers 1600 à 1900 px selon le solde.
 - **Alternatives écartées** :
-  - dans la première ligne à partir de 1280 px : déborde en allemand et une fois connecté ;
-  - à partir de 1536 px seulement : invisible sur la plupart des portables ;
-  - menu déroulant : la demande montre trois liens visibles.
-- **Conséquences** : l'en-tête gagne 53 px (117 px sur mobile, 133 px sur ordinateur). Les liens
-  restent aussi dans le pied de page.
+  - deuxième ligne sous le logo : refusée par l'utilisateur ;
+  - seuil d'écran fixe (1280 px) : déborde en allemand et une fois connecté ;
+  - liens repliés par passage à la ligne masqué : un lien caché resterait atteignable au clavier.
+- **Conséquences** : les liens restent aussi dans le pied de page.
 - **Impact** : produit (faible), technique (faible).
 
 ---
