@@ -122,15 +122,16 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
   cv30seconde n'apparaît pas dans Google ».
   - Constat : le site est indexé (`site:cv30secondes.com` liste les pages). Il ne sort pas sur ce
     mot pour trois raisons : le mot n'existait dans aucun texte du site, le site n'a que 5 jours
-    sans lien entrant, et Google le nommait « My CV in 30 Seconds » même sur les pages françaises
-    (la racine renvoie Googlebot vers `/en`).
+    et reste peu connu de Google, et Google le nommait « My CV in 30 Seconds » même sur les pages
+    françaises (la racine renvoie Googlebot vers `/en`).
   - Fait : nom du site et de l'éditeur en français dans toutes les langues, les autres noms et le
     domaine en noms alternatifs, adresse du site à la racine ; domaine écrit dans le pied de page.
   - Vérifié : lint, types, format, 194 tests unitaires, 4 tests e2e du référencement (dont un
     nouveau), pied de page à 375 px en allemand.
-  - Reste côté utilisateur : demander l'indexation de `/fr` dans Search Console, puis les
-    annuaires du kit de lancement. Effet attendu en quelques semaines, sans garantie sur la
-    faute de frappe « cv30seconde ».
+  - **Déjà fait, à ne plus demander** (précisé par l'utilisateur) : demande d'indexation dans
+    Search Console et inscriptions dans les annuaires du kit de lancement. Rien ne reste à faire
+    de son côté pour ce point. Effet attendu en quelques semaines, après le passage de Google,
+    sans garantie sur la faute de frappe « cv30seconde ».
 
 - 25/11/2026 — **Plan d'acquisition mis en place (ADR-052, `docs/acquisition.md`)**, sur la
   demande « met tous les stratégies en place ». Les 4 choix de l'utilisateur : 5 crédits chacun
