@@ -350,6 +350,31 @@ test.describe("Référencement (US-39)", () => {
     expect(image.headers()["content-type"]).toBe("image/png");
   });
 
+  test("le site porte le nom français dans toutes les langues, et son domaine en toutes lettres (ADR-053)", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+
+    const { "@graph": graph } = JSON.parse(
+      (await page
+        .locator('script[type="application/ld+json"]')
+        .textContent()) ?? "{}",
+    ) as { "@graph": { "@type": string; [key: string]: unknown }[] };
+    const website = graph.find((node) => node["@type"] === "WebSite");
+    const host = new URL(String(website?.url)).host;
+
+    expect(website?.url).toMatch(/^https?:\/\/[^/]+\/$/);
+    expect(website?.name).toBe(fr.brand.name);
+    expect(website?.alternateName).toEqual([
+      en.brand.name,
+      it_.brand.name,
+      es.brand.name,
+      de.brand.name,
+      host,
+    ]);
+    await expect(page.getByRole("contentinfo")).toContainText(host);
+  });
+
   test("le plan du site liste les pages publiques dans les 5 langues, sans page privée", async ({
     request,
   }) => {

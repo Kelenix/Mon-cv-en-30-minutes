@@ -10,18 +10,38 @@ import {
   PLANS,
 } from "@/features/plans/catalog";
 import { getPathname } from "@/i18n/navigation";
+import { type AppLocale, routing } from "@/i18n/routing";
 
-// Données structurées de l'accueil et des tarifs (US-39 c.1), dans la langue de la page : l'éditeur,
-// le site et l'application, avec ses offres réelles (prix du catalogue).
+// Données structurées de l'accueil et des tarifs (US-39 c.1) : l'éditeur, le site et l'application,
+// avec ses offres réelles (prix du catalogue). L'application est décrite dans la langue de la page.
 
 const site = env.NEXT_PUBLIC_SITE_URL;
 const euros = (cents: number) => centsToEuros(cents).toFixed(2);
+
+/**
+ * Nom du site et de l'éditeur pour les moteurs de recherche (ADR-053) : Google n'en retient qu'un
+ * par domaine, donc le même dans toutes les langues. Le nom français (France d'abord, ADR-052 ;
+ * c'est aussi celui du domaine), puis les noms des autres langues et le domaine.
+ */
+const SITE_NAME_LOCALE: AppLocale = "fr";
+
+async function siteNames() {
+  const brandName = async (locale: AppLocale) =>
+    (await getTranslations({ locale, namespace: "brand" }))("name");
+  const others = routing.locales.filter((l) => l !== SITE_NAME_LOCALE);
+  return {
+    name: await brandName(SITE_NAME_LOCALE),
+    alternateName: [
+      ...(await Promise.all(others.map(brandName))),
+      new URL(site).host,
+    ],
+  };
+}
 
 async function application(pathname: "/" | "/tarifs") {
   const locale = await getLocale();
   const t = await getTranslations();
   return {
-    locale,
     t,
     node: {
       "@type": "WebApplication",
@@ -44,22 +64,24 @@ const free = (description: string) => ({
 });
 
 export async function homeStructuredData() {
-  const { locale, t, node } = await application("/");
+  const { t, node } = await application("/");
+  const names = await siteNames();
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
         "@id": `${site}/#editeur`,
-        name: t("brand.name"),
+        ...names,
         url: site,
         logo: `${site}${logoBadgeFr.src}`,
       },
       {
         "@type": "WebSite",
-        name: t("brand.name"),
-        url: `${site}${getPathname({ locale, href: "/" })}`,
-        inLanguage: locale,
+        ...names,
+        // Racine du domaine : Google lit le nom du site sur la page d'accueil du domaine.
+        url: `${site}/`,
+        inLanguage: routing.locales,
         publisher: { "@id": `${site}/#editeur` },
       },
       { ...node, offers: free(t("home.highlights.freeFirstCv")) },

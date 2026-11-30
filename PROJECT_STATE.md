@@ -10,7 +10,7 @@
   - Ce qui fonctionne en ligne : paiements Stripe en mode réel, connexion par e-mail et avec
     Google (vérifiée par l'utilisateur), logo en badge et mascotte.
   - Exploitation : déploiement par GitHub et surveillance toutes les 10 minutes.
-- **Dernière mise à jour** : 25/11/2026
+- **Dernière mise à jour** : 30/11/2026
 - **Santé** : 🟢 OK
 - **Prochaine action** : sauvegardes hors du serveur (tâche 15, étapes 2 et 3, dans hPanel).
   Ensuite, sur le domaine :
@@ -117,6 +117,20 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
 - voir `docs/manual-tasks.md`
 
 ## Journal de session (résumé court, le plus récent en haut)
+
+- 30/11/2026 — **Nom du site pour Google (ADR-053)**, après la question « pourquoi
+  cv30seconde n'apparaît pas dans Google ».
+  - Constat : le site est indexé (`site:cv30secondes.com` liste les pages). Il ne sort pas sur ce
+    mot pour trois raisons : le mot n'existait dans aucun texte du site, le site n'a que 5 jours
+    sans lien entrant, et Google le nommait « My CV in 30 Seconds » même sur les pages françaises
+    (la racine renvoie Googlebot vers `/en`).
+  - Fait : nom du site et de l'éditeur en français dans toutes les langues, les autres noms et le
+    domaine en noms alternatifs, adresse du site à la racine ; domaine écrit dans le pied de page.
+  - Vérifié : lint, types, format, 194 tests unitaires, 4 tests e2e du référencement (dont un
+    nouveau), pied de page à 375 px en allemand.
+  - Reste côté utilisateur : demander l'indexation de `/fr` dans Search Console, puis les
+    annuaires du kit de lancement. Effet attendu en quelques semaines, sans garantie sur la
+    faute de frappe « cv30seconde ».
 
 - 25/11/2026 — **Plan d'acquisition mis en place (ADR-052, `docs/acquisition.md`)**, sur la
   demande « met tous les stratégies en place ». Les 4 choix de l'utilisateur : 5 crédits chacun

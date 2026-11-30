@@ -6,6 +6,30 @@
 
 ---
 
+## ADR-053 — Un seul nom de site pour Google : le nom français, et le domaine en toutes lettres
+
+- **Date** : 30/11/2026
+- **Statut** : Accepté (correction validée par l'utilisateur)
+- **Décideur** : Claude (rôle SEO)
+- **Contexte** : une recherche de « cv30seconde » ne montre pas le site, pourtant indexé. Le mot
+  n'apparaît que dans l'adresse, jamais dans le texte. Google présentait aussi les pages
+  françaises sous le nom « My CV in 30 Seconds ». La racine renvoie Googlebot vers `/en`, et la
+  fiche `WebSite` changeait de nom selon la langue et pointait vers `/en`.
+- **Décision** :
+  - fiches `WebSite` et `Organization` de l'accueil : nom « Mon CV en 30 Secondes » dans toutes
+    les langues ; les 4 autres noms et le domaine en `alternateName` ; adresse du site à la
+    racine du domaine ;
+  - le domaine écrit dans le pied de page de toutes les pages, à côté du nom.
+- **Alternatives écartées** :
+  - garder un nom par langue : Google n'en retient qu'un par domaine, et c'était l'anglais ;
+  - rediriger la racine vers `/fr` : change la langue de repli des visiteurs étrangers (ADR-019).
+- **Conséquences** : les résultats Google en anglais, italien, espagnol et allemand pourront
+  afficher le nom français comme nom du site. Le titre des pages garde le nom de chaque langue.
+  Google choisit seul le nom affiché : l'effet se voit après une nouvelle exploration.
+- **Impact** : SEO (moyen), technique (faible).
+
+---
+
 ## ADR-052 — Plan d'acquisition : mesure par canal, lettre offerte, parrainage, contenus
 
 - **Date** : 25/11/2026
