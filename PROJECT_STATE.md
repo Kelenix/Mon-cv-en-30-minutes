@@ -118,6 +118,14 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
 
 ## Journal de session (résumé court, le plus récent en haut)
 
+- 30/11/2026 — **En-tête d'un compte connecté sans défilement horizontal (ADR-055)**.
+  - Version compacte selon la langue : icônes seules pour « Mes CV » et « Mon compte », code
+    « DE » masqué sous 768 px, nom allemand sur deux lignes sur mobile. Rendu français inchangé
+    à partir de 768 px.
+  - Vérifié : lint, types, format, 194 tests unitaires, audit e2e complet (ajout de `/de/konto`
+    et `/it/account` connectés), avec les écarts de la barre rétablis (ADR-054).
+  - Reste, avec un solde à 3 chiffres, 8 px en espagnol et 5 px en allemand à 375 px.
+
 - 30/11/2026 — **Liens Modèles de CV, Conseils et Test ATS gratuit dans l'en-tête (ADR-054)**.
   - D'abord livrés sur une deuxième ligne (`0f69560`) : refusé par l'utilisateur. Ils sont
     maintenant dans la barre, juste après le logo, quand la place suffit.

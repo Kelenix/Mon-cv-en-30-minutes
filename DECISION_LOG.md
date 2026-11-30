@@ -6,6 +6,38 @@
 
 ---
 
+## ADR-055 — En-tête d'un compte connecté : version compacte selon la langue
+
+- **Date** : 30/11/2026
+- **Statut** : Accepté
+- **Décideur** : Claude (consignes : ne rien déplacer, garder le rendu français)
+- **Contexte** : mesuré avec un vrai compte (base locale), avec 0, 165 et 1 165 crédits. Une
+  fois connecté, l'en-tête déborde :
+  - à 1024 px : 201 à 226 px en allemand, 26 à 50 px en italien, 11 à 36 px en anglais ;
+  - de 640 à 767 px : dans toutes les langues, 110 à 256 px ;
+  - à 375 px en allemand : 44 à 66 px, à cause du nom « Mein Lebenslauf ».
+
+  L'audit ne testait que des pages en français.
+- **Décision** : rien n'est déplacé, et tout libellé masqué reste lu par les lecteurs d'écran.
+  - « Mes CV » et « Mon compte » n'affichent que leur icône :
+    - sous 768 px en français et en espagnol ;
+    - sous 1280 px en anglais, en italien et en allemand.
+  - En allemand, le code de langue (« DE ») n'apparaît qu'à partir de 768 px.
+  - Sur mobile, un nom de marque plus large que sa pastille passe sur deux lignes. Seul
+    « Mein Lebenslauf » est concerné.
+  - L'audit couvre aussi `/de/konto` et `/it/account` avec un compte connecté.
+- **Mesuré après**, avec les écarts d'origine de la barre (ADR-054) :
+  - aucun débordement de 375 à 1440 px dans les 5 langues avec un solde à 0 ;
+  - avec un solde à 3 chiffres, il reste 8 px en espagnol et 5 px en allemand à 375 px ;
+  - avec un solde à 4 chiffres, il reste 2 px en français à 1024 px.
+- **Alternatives écartées** :
+  - icônes seules jusqu'à 1280 px dans toutes les langues : le rendu français change ;
+  - bouton « Créer mon CV » raccourci : en allemand, « Erstellen » ne dit plus quoi ;
+  - mesure de la place par un script : le rendu saute au chargement.
+- **Impact** : produit (faible), technique (faible).
+
+---
+
 ## ADR-054 — Liens de contenu dans la barre de l'en-tête, s'il y a la place
 
 - **Date** : 30/11/2026
