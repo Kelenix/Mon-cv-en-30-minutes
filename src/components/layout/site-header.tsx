@@ -1,14 +1,24 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { buttonVariants } from "@/components/ui/button";
+import { GUIDE_LOCALES } from "@/features/guides/catalog";
 import { Link } from "@/i18n/navigation";
+import type { AppPathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { AccountNav, AccountNavFallback } from "./account-nav";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
+/** Pages de contenu gratuites, mises en avant sur la deuxième ligne de l'en-tête. */
+const CONTENT_LINKS = [
+  { href: "/modeles", label: "templates" },
+  { href: "/conseils", label: "guides" },
+  { href: "/test-cv-ats", label: "atsCheck" },
+] as const satisfies readonly { href: AppPathname; label: string }[];
+
 export function SiteHeader() {
   const t = useTranslations("nav");
+  const locale = useLocale();
 
   return (
     <header
@@ -44,6 +54,28 @@ export function SiteHeader() {
           </Link>
         </nav>
       </div>
+      {/* Deuxième ligne, sur tous les écrans : la première est déjà pleine en allemand ou une fois
+          connecté. « Conseils » : seulement dans les langues qui ont des articles. */}
+      <nav aria-label={t("resources")} className="container-page pb-2">
+        <ul className="-ml-2 flex flex-wrap gap-x-1 sm:-ml-3">
+          {CONTENT_LINKS.filter(
+            (link) =>
+              link.href !== "/conseils" || GUIDE_LOCALES.includes(locale),
+          ).map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className={cn(
+                  buttonVariants({ variant: "ghost" }),
+                  "px-2 text-sm font-normal whitespace-nowrap sm:px-3 sm:text-base",
+                )}
+              >
+                {t(link.label)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

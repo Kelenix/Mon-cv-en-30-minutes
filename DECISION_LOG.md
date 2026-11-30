@@ -6,6 +6,27 @@
 
 ---
 
+## ADR-054 — Liens de contenu sur une deuxième ligne de l'en-tête
+
+- **Date** : 30/11/2026
+- **Statut** : Accepté
+- **Décideur** : Claude (rôle design), sur la demande « ajoute ces boutons sur la navbar »
+  (Modèles de CV, Conseils, Test ATS gratuit)
+- **Contexte** : mesuré à 1280 px, la première ligne déborde déjà de 161 px en allemand avec ces
+  liens, et un compte connecté y ajoute « Mes CV », le solde et « Mon compte ».
+- **Décision** : une deuxième ligne sous le logo, sur tous les écrans, avec sa propre
+  navigation (« Ressources »). Texte normal, plus petit sur mobile. Les liens passent à la ligne
+  plutôt que de déborder. « Conseils » seulement dans les langues qui ont des articles.
+- **Alternatives écartées** :
+  - dans la première ligne à partir de 1280 px : déborde en allemand et une fois connecté ;
+  - à partir de 1536 px seulement : invisible sur la plupart des portables ;
+  - menu déroulant : la demande montre trois liens visibles.
+- **Conséquences** : l'en-tête gagne 53 px (117 px sur mobile, 133 px sur ordinateur). Les liens
+  restent aussi dans le pied de page.
+- **Impact** : produit (faible), technique (faible).
+
+---
+
 ## ADR-053 — Un seul nom de site pour Google : le nom français, et le domaine en toutes lettres
 
 - **Date** : 30/11/2026

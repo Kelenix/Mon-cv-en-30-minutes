@@ -118,6 +118,12 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
 
 ## Journal de session (résumé court, le plus récent en haut)
 
+- 30/11/2026 — **Liens Modèles de CV, Conseils et Test ATS gratuit dans l'en-tête (ADR-054)**,
+  sur une deuxième ligne, sur tous les écrans. Vérifié : lint, types, format, 194 tests
+  unitaires, 60 tests e2e de la vitrine (ordinateur et mobile) ; rendu à 1280 px et à 375 px en
+  français et en allemand. Tests e2e qui ont besoin de la base locale non lancés ici (Docker
+  arrêté) : la CI les passe.
+
 - 30/11/2026 — **Nom du site pour Google (ADR-053)**, après la question « pourquoi
   cv30seconde n'apparaît pas dans Google ».
   - Constat : le site est indexé (`site:cv30secondes.com` liste les pages). Il ne sort pas sur ce
