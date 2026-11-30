@@ -26,7 +26,9 @@
   - Sur mobile, un nom de marque plus large que sa pastille passe sur deux lignes. Seul
     « Mein Lebenslauf » est concerné.
   - L'audit couvre aussi `/de/konto` et `/it/account` avec un compte connecté.
-- **Mesuré après**, avec les écarts d'origine de la barre (ADR-054) :
+  - Les écarts d'origine de la barre sont rétablis (ADR-054) : liens masqués, ils ne prennent
+    plus de place. Sans cela, `/fr/compte` débordait déjà de 1 px à 1024 px.
+- **Mesuré après** :
   - aucun débordement de 375 à 1440 px dans les 5 langues avec un solde à 0 ;
   - avec un solde à 3 chiffres, il reste 8 px en espagnol et 5 px en allemand à 375 px ;
   - avec un solde à 4 chiffres, il reste 2 px en français à 1024 px.

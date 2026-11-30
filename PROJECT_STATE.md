@@ -122,8 +122,10 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
   - Version compacte selon la langue : icônes seules pour « Mes CV » et « Mon compte », code
     « DE » masqué sous 768 px, nom allemand sur deux lignes sur mobile. Rendu français inchangé
     à partir de 768 px.
+  - Écarts d'origine de la barre rétablis (ADR-054), à l'identique de la correction en cours :
+    `/fr/compte` débordait de 1 px à 1024 px.
   - Vérifié : lint, types, format, 194 tests unitaires, audit e2e complet (ajout de `/de/konto`
-    et `/it/account` connectés), avec les écarts de la barre rétablis (ADR-054).
+    et `/it/account` connectés).
   - Reste, avec un solde à 3 chiffres, 8 px en espagnol et 5 px en allemand à 375 px.
 
 - 30/11/2026 — **Liens Modèles de CV, Conseils et Test ATS gratuit dans l'en-tête (ADR-054)**.
