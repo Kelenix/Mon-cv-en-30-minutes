@@ -127,6 +127,10 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
   articles. Noms de variables seulement, aucune valeur.
   - Résumé corrigé : Search Console ne figure plus dans les actions à faire (déjà faite le
     30/11/2026).
+  - Version sans rien de propre au projet, à copier dans les prochains projets (demande de
+    l'utilisateur) : `docs/kit-acquisition-reutilisable.md`. Fiche du projet à remplir,
+    tableau d'état, ordre de mise en place, 28 fiches, conventions `utm_source`, kit de
+    lancement, cadre légal et modèles de code (Next.js, Supabase).
 
 - 30/11/2026 — **Liens Modèles de CV, Conseils et Test ATS gratuit dans l'en-tête (ADR-054)**.
   - D'abord livrés sur une deuxième ligne (`0f69560`) : refusé par l'utilisateur. Ils sont
