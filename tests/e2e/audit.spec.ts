@@ -122,6 +122,9 @@ test.describe("audit final", () => {
       `/fr/cv/${cvId}/linkedin`,
       `/fr/cv/${cvId}/lettre`,
       `/fr/cv/${cvId}/entretien`,
+      // Libellés les plus longs de l'en-tête connecté (« Lebensläufe », « Il mio account »).
+      "/de/konto",
+      "/it/account",
     ]);
   });
 });

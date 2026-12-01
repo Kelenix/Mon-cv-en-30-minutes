@@ -26,8 +26,16 @@ function TriggerLabel() {
   return (
     <>
       <GlobeIcon aria-hidden="true" />
-      {/* Le code visible fait partie du nom accessible (WCAG 2.5.3) ; masqué sur mobile. */}
-      <span className="sr-only sm:not-sr-only">{locale.toUpperCase()}</span>
+      {/* Le code visible fait partie du nom accessible (WCAG 2.5.3) ; masqué sur mobile, et en
+          allemand jusqu'à 767 px : sinon, l'en-tête d'un compte connecté y déborde. */}
+      <span
+        className={cn(
+          "sr-only",
+          locale === "de" ? "md:not-sr-only" : "sm:not-sr-only",
+        )}
+      >
+        {locale.toUpperCase()}
+      </span>
       <span className="sr-only">
         {t("languageSwitcher.change", { language: t(`locales.${locale}`) })}
       </span>

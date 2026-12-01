@@ -25,15 +25,16 @@ export function SiteHeader() {
       className="border-b border-border bg-background"
       style={{ viewTransitionName: "site-header" }}
     >
-      <div className="container-page flex h-16 items-center gap-2 sm:gap-4 lg:h-20">
+      <div className="container-page flex h-16 items-center lg:h-20">
         <Logo />
         {/* Liens affichés seulement si l'espace libre entre le logo et la navigation les contient
             (il dépend de la langue et du compte connecté) ; sinon, ils restent dans le pied de
             page. « Conseils » : seulement dans les langues qui ont des articles. */}
         <nav
           aria-label={t("resources")}
-          // Marge intérieure : le contour de focus des liens n'est pas rogné.
-          className="@container min-w-0 flex-1 overflow-hidden p-1"
+          // Masqués, les liens ne laissent que l'écart d'origine entre le logo et la navigation
+          // (8 px, puis 16 px) ; la marge intérieure évite de rogner leur contour de focus.
+          className="@container min-w-0 flex-1 overflow-hidden px-1 py-1 sm:ml-2"
         >
           <ul className="hidden items-center gap-1 @min-[25rem]:flex">
             {CONTENT_LINKS.filter(

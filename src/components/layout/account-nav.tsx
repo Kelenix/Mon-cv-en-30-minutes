@@ -5,19 +5,34 @@ import {
   UserRoundIcon,
 } from "lucide-react";
 import NextLink from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
 import { isAdminEmail } from "@/features/admin/admins";
 import { getCurrentUser } from "@/features/auth/session";
 import { CreditsBadge } from "@/features/credits/presentation/credits-badge";
 import { getCurrentWallet } from "@/features/credits/wallet";
 import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { AccountMenu } from "./account-menu";
 
 const linkClass = cn(buttonVariants({ variant: "ghost" }), "px-3");
 /** Liens remplacés par le menu sur mobile, faute de place. */
 const desktopLinkClass = cn(linkClass, "hidden sm:inline-flex");
+
+/**
+ * Largeur sous laquelle « Mes CV » et « Mon compte » n'affichent que leur icône ; le libellé reste
+ * lu par les lecteurs d'écran. Mesuré le 30/11/2026 avec un solde à 3 chiffres : avec leurs
+ * libellés, la barre déborde entre 640 et 767 px dans toutes les langues (110 à 250 px), et
+ * jusqu'à 1279 px en anglais, en italien et en allemand.
+ */
+const LABEL_HIDDEN_BELOW: Record<AppLocale, string> = {
+  fr: "max-md:sr-only",
+  es: "max-md:sr-only",
+  en: "max-xl:sr-only",
+  it: "max-xl:sr-only",
+  de: "max-xl:sr-only",
+};
 
 /**
  * Partie « compte » de l'en-tête, lue à la requête : « Se connecter » pour un visiteur ; « Mes
@@ -49,11 +64,12 @@ export async function AccountNav() {
   }
 
   const wallet = await getCurrentWallet();
+  const labelClass = LABEL_HIDDEN_BELOW[(await getLocale()) as AppLocale];
   return (
     <>
       <Link href="/cv" className={desktopLinkClass}>
         <FileTextIcon aria-hidden="true" />
-        {t("nav.myCvs")}
+        <span className={labelClass}>{t("nav.myCvs")}</span>
       </Link>
       {wallet ? (
         <CreditsBadge
@@ -71,7 +87,7 @@ export async function AccountNav() {
       ) : null}
       <Link href="/compte" className={desktopLinkClass}>
         <UserRoundIcon aria-hidden="true" />
-        {t("nav.account")}
+        <span className={labelClass}>{t("nav.account")}</span>
       </Link>
       <div className="sm:hidden">
         <AccountMenu

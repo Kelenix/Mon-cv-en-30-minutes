@@ -46,9 +46,11 @@ export function Logo() {
         loading="eager"
         className="h-11 w-auto shrink-0 sm:h-14 lg:h-16"
       />
-      {/* Deux lignes, comme le logo fourni : le nom, puis le connecteur et la pastille. */}
-      <span className="flex flex-col items-start gap-0.5">
-        <span className="text-lg leading-none sm:text-2xl lg:text-[1.75rem]">
+      {/* Deux lignes, comme le logo fourni : le nom, puis le connecteur et la pastille. Sur
+          mobile, un nom plus large que la pastille (« Mein Lebenslauf ») passe sur deux lignes :
+          l'en-tête d'un compte connecté ne déborde pas. */}
+      <span className="flex flex-col items-start gap-0.5 max-sm:w-min">
+        <span className="text-lg leading-none max-sm:whitespace-normal sm:text-2xl lg:text-[1.75rem]">
           {t("lead")}
         </span>
         <span className="flex items-center gap-1 text-xs sm:text-sm lg:text-base">
