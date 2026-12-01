@@ -10,7 +10,7 @@
   - Ce qui fonctionne en ligne : paiements Stripe en mode réel, connexion par e-mail et avec
     Google (vérifiée par l'utilisateur), logo en badge et mascotte.
   - Exploitation : déploiement par GitHub et surveillance toutes les 10 minutes.
-- **Dernière mise à jour** : 30/11/2026
+- **Dernière mise à jour** : 01/12/2026
 - **Santé** : 🟢 OK
 - **Prochaine action** : sauvegardes hors du serveur (tâche 15, étapes 2 et 3, dans hPanel).
   Ensuite, sur le domaine :
@@ -117,6 +117,13 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
 - voir `docs/manual-tasks.md`
 
 ## Journal de session (résumé court, le plus récent en haut)
+
+- 01/12/2026 — **Inventaire des canaux d'acquisition (`docs/canaux-acquisition.md`)**, pour
+  les reproduire sur les prochains projets. 28 canaux, chacun avec sa partie réutilisable, ses
+  fichiers et variables dans ce projet, sa mesure et son état : 20 en place, 7 en attente d'un
+  geste de l'utilisateur (Product Hunt, réseaux, vidéos, LinkedIn, communautés, partenariats,
+  AdSense), 1 prévu (publicité payante) ; prévus aussi : page « À propos » et suite des
+  articles. Noms de variables seulement, aucune valeur.
 
 - 30/11/2026 — **Liens Modèles de CV, Conseils et Test ATS gratuit dans l'en-tête (ADR-054)**.
   - D'abord livrés sur une deuxième ligne (`0f69560`) : refusé par l'utilisateur. Ils sont
