@@ -4,9 +4,8 @@
 > le site et la mesure de ce que rapporte chacun. Rien n'y est propre à un projet : l'IA s'en
 > sert pour créer le code et les contenus au moment venu.
 >
-> Repères à remplacer : `<domaine>` (domaine du site), `<Nom du site>`, `<objet>` (ce que
-> l'utilisateur crée avec le produit : un devis, une facture…) et `<langue>` (langue
-> principale).
+> Repères à remplacer : `<domaine>` (domaine du site), `<Nom du site>` et `<objet>` (ce
+> que l'utilisateur crée avec le produit : un devis, une facture…).
 
 ## 1. Principes
 
@@ -54,19 +53,12 @@
 | 4.13 | Liens de contenu dans l'en-tête et le pied de page | Maillage interne     |      |                                   |
 | 4.14 | Assistants IA (`llms.txt`, FAQ, page « À propos ») | Assistants IA        |      |                                   |
 | 4.15 | Mention de la marque sur ce qui est gratuit        | Boucle produit       |      |                                   |
-| 4.16 | Parrainage et partage du lien                      | Boucle produit       |      |                                   |
-| 4.17 | Offres d'appel (premier `<objet>` gratuit, essai)  | Boucle produit       |      |                                   |
-| 4.18 | Connexion avec Google                              | Conversion           |      |                                   |
-| 4.19 | Annuaires et avis                                  | Présence externe     |      |                                   |
-| 4.20 | Product Hunt                                       | Présence externe     |      |                                   |
-| 4.21 | Comptes de la marque sur les réseaux               | Présence externe     |      |                                   |
-| 4.22 | Vidéos courtes et vidéo de démonstration           | Présence externe     |      |                                   |
-| 4.23 | LinkedIn du fondateur                              | Présence externe     |      |                                   |
-| 4.24 | Communautés                                        | Présence externe     |      |                                   |
-| 4.25 | Partenariats                                       | Présence externe     |      |                                   |
-| 4.26 | E-mails                                            | E-mails              |      |                                   |
-| 4.27 | Publicité payante                                  | Payant               |      |                                   |
-| 4.28 | Publicités sur le site (revenu, pas acquisition)   | Revenu               |      |                                   |
+| 4.16 | Connexion avec Google                              | Conversion           |      |                                   |
+| 4.17 | Annuaires et avis                                  | Présence externe     |      |                                   |
+| 4.18 | Product Hunt                                       | Présence externe     |      |                                   |
+| 4.19 | E-mails                                            | E-mails              |      |                                   |
+| 4.20 | Publicité payante                                  | Payant               |      |                                   |
+| 4.21 | Publicités sur le site (revenu, pas acquisition)   | Revenu               |      |                                   |
 
 ## 3. Ordre de mise en place
 
@@ -79,9 +71,8 @@
 - [ ] Données structurées, un seul nom de site, domaine écrit dans le pied de page (4.7).
 - [ ] Image de partage par langue (4.8) ; Lighthouse sur mobile (4.9).
 - [ ] `llms.txt` (4.14).
-- [ ] Mention de la marque sur ce qui est gratuit (4.15) ; parrainage (4.16) ; offre d'appel
-      claire (4.17) ; connexion Google (4.18).
-- [ ] Domaine d'envoi d'e-mails vérifié (4.26).
+- [ ] Mention de la marque sur ce qui est gratuit (4.15) ; connexion Google (4.16).
+- [ ] Domaine d'envoi d'e-mails vérifié (4.19).
 
 **Le jour de la mise en ligne (comptes)**
 
@@ -93,16 +84,15 @@
 
 - [ ] Étude de mots-clés, puis premier lot d'articles, page vitrine et outil gratuit
       (4.10 à 4.13).
-- [ ] Lancement : textes de présentation, liens `utm_source`, annuaires, Product Hunt, comptes
-      de la marque, vidéos, LinkedIn, communautés (4.19 à 4.24).
+- [ ] Lancement : textes de présentation, liens `utm_source`, annuaires, Product Hunt (4.17,
+      4.18).
 
 **Ensuite, chaque semaine**
 
 - [ ] Revue du lundi : visites et conversion par canal, Search Console ; décider ce qu'on
       garde, arrête ou traduit.
 - [ ] 2 articles ; traduction de ceux qui marchent dans Search Console.
-- [ ] Partenariats (4.25). Publicité payante seulement quand la valeur d'un visiteur est connue
-      (4.27).
+- [ ] Publicité payante seulement quand la valeur d'un visiteur est connue (4.20).
 
 ## 4. Fiches par canal
 
@@ -241,7 +231,7 @@ quand le considérer comme fait.
   (`summary_large_image`).
 - **Pièges** : un bloc `openGraph` déclaré dans une page remplace celui de la mise en page ;
   y redéclarer l'image.
-- **Fini quand** : un lien collé dans WhatsApp ou LinkedIn affiche l'image et le titre.
+- **Fini quand** : un lien collé dans une messagerie ou sur un réseau social affiche l'image et le titre.
 
 #### 4.9 Performance et accessibilité
 
@@ -318,7 +308,7 @@ quand le considérer comme fait.
     les catalogues ;
   - une FAQ en données structurées ;
   - une page « À propos » : qui, pourquoi, comment l'IA est encadrée ;
-  - une présence dans les annuaires et les comparatifs (4.19).
+  - une présence dans les annuaires et les comparatifs (4.17).
 - **Mesurer** : les visites venues d'un assistant apparaissent comme « site référent », sous le
   nom de domaine de l'assistant ; demander régulièrement aux assistants « quel site pour… ».
 
@@ -334,40 +324,7 @@ quand le considérer comme fait.
 - **Mesurer** : pas de mesure directe ; elle se voit dans les accès directs et les recherches du
   nom de la marque dans Search Console.
 
-#### 4.16 Parrainage et partage du lien
-
-- **Ce que c'est** : un lien personnel ; le parrain et le filleul sont récompensés quand le
-  filleul fait un premier vrai usage (pas à la simple inscription).
-- **Mettre en place** :
-  1. Code personnel de 8 caractères créé à la première demande ; lien
-     `https://<domaine>/<langue>/invitation/<code>?utm_source=parrainage`.
-  2. Page d'invitation en `noindex` qui explique l'offre. Le cookie d'invitation n'est posé que
-     si le visiteur accepte (c'est le service qu'il demande), pour 30 jours.
-  3. À la première connexion : rattacher le filleul (jamais soi-même, une seule fois).
-  4. Au premier `<objet>` créé : récompenser les deux, une seule fois, sous verrou.
-  5. Garde-fous : compte neuf seulement, jamais soi-même, plafond mensuel de filleuls
-     récompensés par parrain (au-delà, seul le filleul l'est), protection anti-robots à la
-     connexion (Cloudflare Turnstile, gratuit).
-  6. Carte de partage placée juste après le moment de satisfaction (sous l'`<objet>` créé) et
-     dans le compte avec les résultats (amis inscrits, récompenses gagnées) : copie du lien,
-     WhatsApp (`https://wa.me/?text=…`), e-mail (`mailto:`), partage natif du téléphone
-     (`navigator.share`), LinkedIn si le public y est.
-  7. Message de partage court, honnête, avec ce que reçoit l'ami.
-- **Mesurer** : ligne `parrainage` de la mesure par canal ; résultats du parrain dans son compte.
-
-#### 4.17 Offres d'appel
-
-- **Ce que c'est** : une porte d'entrée gratuite claire, sans carte bancaire : premier `<objet>`
-  gratuit, un premier service payant offert une fois par compte, essai gratuit de quelques jours
-  d'une formule.
-- **Mettre en place** : une date d'usage sur le profil (« offert utilisé le… ») posée de façon
-  atomique, rendue si l'opération échoue ; un plafond d'usages gratuits par adresse IP hachée et
-  par jour ; les plafonds par minute et l'anti-robots restent actifs.
-- **Pièges** : écrire partout exactement ce qui est gratuit ; jamais « 100 % gratuit » si une
-  partie est payante.
-- **Mesurer** : colonnes « `<objet>` créés », « Essais » et « Achats » de la mesure par canal.
-
-#### 4.18 Connexion avec Google
+#### 4.16 Connexion avec Google
 
 - **Ce que c'est** : un bouton « Continuer avec Google » qui retire une étape à l'inscription.
 - **Mettre en place** :
@@ -389,7 +346,7 @@ quand le considérer comme fait.
 Tout le matériel se prépare à l'avance (textes, visuels, liens) ; les publications partent des
 comptes du fondateur.
 
-#### 4.19 Annuaires et avis
+#### 4.17 Annuaires et avis
 
 - **Mettre en place** : inscrire le site dans des annuaires de lancement, d'outils IA, de
   logiciels et de startups du pays visé, avec des textes de présentation préparés dans
@@ -400,7 +357,7 @@ comptes du fondateur.
 - **Mesurer** : une ligne par `utm_source` ; si l'annuaire refuse les paramètres, la visite
   apparaît sous son nom de domaine.
 
-#### 4.20 Product Hunt
+#### 4.18 Product Hunt
 
 - **Ce que c'est** : un lancement d'un jour sur un site anglophone et tech. Attendre des retours,
   une fiche durable et un lien, plus qu'une vague d'utilisateurs.
@@ -409,55 +366,16 @@ comptes du fondateur.
   avis, jamais un vote ; répondre à chaque commentaire le jour J.
 - **Mesurer** : visites, comptes et achats de `utm_source=producthunt`, pas le classement.
 
-#### 4.21 Comptes de la marque sur les réseaux
-
-- **Mettre en place** : le même nom partout (TikTok, Instagram, YouTube, page LinkedIn, page
-  Facebook), un lien de bio tagué par réseau, une adresse e-mail dédiée à la marque.
-- **Mesurer** : sources `tiktok`, `instagram`, `youtube`, `linkedin-page`, `facebook-page`.
-
-#### 4.22 Vidéos courtes et vidéo de démonstration
-
-- **Mettre en place** :
-  - vidéo de démonstration : un script Playwright qui enregistre le vrai parcours sur le site
-    compilé en local, avec un profil fictif et l'IA simulée, en vertical (1080 × 1920, pour
-    TikTok, Reels, Shorts) et en horizontal (accueil, Product Hunt) ; fichiers lourds gardés
-    hors de Git (`.gitignore`) ;
-  - une série de scripts courts (une trentaine) par thème et par saison : démonstration, erreurs
-    fréquentes, avant / après, outil gratuit, transparence ; écrans réels, profil fictif, vrai temps affiché, lien dans la bio.
-- **Mesurer** : sources des liens de bio ; statistiques des plateformes.
-
-#### 4.23 LinkedIn du fondateur
-
-- **Mettre en place** : une douzaine de posts personnels qui racontent la construction du
-  produit, 2 par semaine.
-- **Mesurer** : `utm_source=linkedin-perso` ; comparer lien dans le post et lien en premier
-  commentaire.
-
-#### 4.24 Communautés
-
-- **Mettre en place** : lire le règlement de chaque groupe, aider d'abord et mettre le lien
-  ensuite, toujours dire qu'on est le créateur ; 3 partages utiles par semaine.
-- **Mesurer** : sources `reddit`, `facebook-groupes`, `discord`, `hackernews`…
-
-#### 4.25 Partenariats
-
-- **Mettre en place** : structures qui accompagnent le public visé, un lien dédié par
-  structure ; 10 e-mails par semaine, relance à J+7.
-- **Mesurer** : une source `partenaire-<nom>` par structure ; point mensuel envoyé à la
-  structure si elle le souhaite (compteurs globaux seulement).
-
 ### F. E-mails
 
-#### 4.26 E-mails
+#### 4.19 E-mails
 
 - **Mettre en place** :
   - vérifier le domaine d'envoi dès le départ (enregistrements DKIM et DMARC fournis par le
     service d'envoi, par exemple Resend en région Union européenne) : sans cela, les codes de
     connexion finissent en indésirables et l'inscription échoue ;
   - clé d'envoi limitée au domaine, adresse `no-reply@<domaine>` ;
-  - plafond d'e-mails de connexion par heure (`AUTH_EMAILS_PER_HOUR`) ;
-  - le parrainage se partage aussi par e-mail (`mailto:`) ; la prospection des partenaires part
-    de la boîte du fondateur, à la main.
+  - plafond d'e-mails de connexion par heure (`AUTH_EMAILS_PER_HOUR`).
 - **Pièges** : une offre gratuite (100 e-mails par jour chez Resend fin 2026, partagés entre
   tous les domaines du compte) bloque les connexions un jour d'affluence : passer à l'offre
   payante avant un lancement.
@@ -466,15 +384,15 @@ comptes du fondateur.
 
 ### G. Payant et revenus
 
-#### 4.27 Publicité payante
+#### 4.20 Publicité payante
 
 - **Mettre en place** : seulement quand la mesure dit ce que rapporte un visiteur. Premier test
   sur des recherches peu chères (comparer le coût par clic dans l'étude de mots-clés) qui mènent
-  à des pages d'exemples, ou la vidéo de démonstration sur un réseau ; un `utm_source` par
+  à des pages d'exemples, ou une vidéo de démonstration sur un réseau ; un `utm_source` par
   campagne ; un budget plafonné et une date de bilan.
 - **Mesurer** : coût par compte et par achat, comparé au revenu par source.
 
-#### 4.28 Publicités sur le site (revenu, pas acquisition)
+#### 4.21 Publicités sur le site (revenu, pas acquisition)
 
 - **Ce que c'est** : elles rapportent de l'argent par visiteur, elles n'en amènent pas. À
   décider avec l'acquisition, parce qu'elles touchent le même trafic et que leur retrait peut se
@@ -507,15 +425,6 @@ comptes du fondateur.
 | Product Hunt                         | `producthunt`              |
 | Chaque annuaire                      | son nom (`saashub`, `uneed`, `betalist`…) |
 | Trustpilot                           | `trustpilot`               |
-| Bio TikTok, Instagram, YouTube       | `tiktok`, `instagram`, `youtube` |
-| Posts LinkedIn personnels            | `linkedin-perso`           |
-| Page LinkedIn de la marque           | `linkedin-page`            |
-| Page Facebook de la marque           | `facebook-page`            |
-| Groupes Facebook                     | `facebook-groupes`         |
-| Reddit, Discord, Hacker News         | `reddit`, `discord`, `hackernews` |
-| Messages WhatsApp du fondateur       | `whatsapp`                 |
-| Lien de parrainage (dans le code)    | `parrainage`               |
-| Partenaire                           | `partenaire-<nom-court>`   |
 | Campagne payante                     | `<reseau>-<campagne>`      |
 
 ## 6. Cadre légal et honnêteté
@@ -525,31 +434,8 @@ comptes du fondateur.
   source sur le compte), avec une durée de vie du cookie de 13 mois au plus et des données
   gardées 25 mois au plus. Le déclarer dans la page Cookies et la politique de confidentialité.
   Respecter Do Not Track et Global Privacy Control.
-- **Cookie de parrainage** : posé seulement quand le visiteur accepte l'invitation.
 - **Publicités** : consentement certifié, refus aussi simple que l'acceptation.
 - **Public mineur** : faire vérifier les conditions d'âge de création de compte par un juriste ;
   en attendant, mettre en avant ce qui se lit sans compte et s'adresser aussi aux parents.
 - **Honnêteté** : rien d'inventé, aucune promesse de résultat, toujours dire qu'on est le
   créateur, aucun faux avis, aucune contrepartie contre un vote ou un avis.
-
-## 7. Variables d'environnement et comptes
-
-Noms seulement ; les valeurs vont dans `.env.local` (local, jamais versionné) et dans le fichier
-d'environnement du serveur.
-
-| Variable                                                   | Canal      | Rôle                                                  |
-| ---------------------------------------------------------- | ---------- | ----------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                     | 4.4 à 4.8, 4.14, 4.16 | Adresses absolues : plan du site, canoniques, `llms.txt`, liens d'invitation |
-| `ADMIN_EMAILS`                                             | 4.1        | Accès à l'administration et à la mesure par canal     |
-| `IP_HASH_SALT`                                             | 4.12, 4.17 | Hachage des adresses IP pour les plafonds             |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`               | 4.16       | Anti-robots à la connexion                            |
-| `GOOGLE_AUTH_ENABLED`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | 4.18 | Connexion avec Google                              |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_SENDER_EMAIL`, `SMTP_SENDER_NAME`, `AUTH_EMAILS_PER_HOUR` | 4.26 | E-mails |
-| `ADS_MODE`, `ADS_PUBLISHER_ID`, `ADS_SLOT_BANNER`, `ADS_SLOT_NATIVE`, `ADS_REMOVAL_ENABLED` | 4.28 | Publicités et leur retrait |
-
-Aucune variable pour Search Console et Bing (validation par le DNS), ni pour un outil d'analyse.
-
-Comptes externes : Google Search Console, Bing Webmaster Tools, Google Cloud (OAuth), service
-d'envoi d'e-mails, Cloudflare (Turnstile), outil d'étude de mots-clés, annuaires, Product Hunt,
-réseaux sociaux, Trustpilot, AdSense. Le fondateur les crée et accepte lui-même leurs
-conditions.

@@ -130,7 +130,8 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
   - Version sans rien de propre au projet, à copier dans les prochains projets (demande de
     l'utilisateur) : `docs/kit-acquisition-reutilisable.md`. Réduit à sa demande aux
     indications pour l'IA, sans code : principes, tableau d'état, ordre de mise en place,
-    28 fiches, convention `utm_source`, cadre légal, variables et comptes.
+    21 fiches, convention `utm_source`, cadre légal. Retirés aussi à sa demande : parrainage,
+    offres d'appel, réseaux, vidéos, LinkedIn, communautés, partenariats, variables.
 
 - 30/11/2026 — **En-tête d'un compte connecté sans défilement horizontal (ADR-055)**.
   - Version compacte selon la langue : icônes seules pour « Mes CV » et « Mon compte », code
