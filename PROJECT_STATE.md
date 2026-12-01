@@ -18,8 +18,9 @@
   - tâche 10 : l'utilisateur garde un seul compte AdSense qui accepte les sites et donne son
     identifiant `pub-…` ; Claude active alors `ADS_MODE=adsense` sur le serveur ;
   - faire valider par un juriste la case de renonciation au droit de rétractation (tâche 12) ;
-  - dans quelques jours : vérifier dans Search Console que l'accueil et les tarifs sont
-    indexés (tâche 13), puis soumettre de nouveau le plan du site (rubrique « Conseils ») ;
+  - Search Console : rien à faire de ton côté. Le site est indexé et la demande d'indexation
+    est faite (journal du 30/11/2026) ; l'indexation des articles « Conseils » se suit au point
+    du lundi ;
   - acquisition (tâche 18, `docs/acquisition.md`) : comptes de la marque, annuaires et Product
     Hunt avec le kit `docs/launch-kit/`, puis vidéos, LinkedIn et partenariats chaque semaine.
     Côté Claude : point du lundi (tableau « Provenance »), 2 articles par semaine, traduction des
@@ -124,6 +125,8 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
   geste de l'utilisateur (Product Hunt, réseaux, vidéos, LinkedIn, communautés, partenariats,
   AdSense), 1 prévu (publicité payante) ; prévus aussi : page « À propos » et suite des
   articles. Noms de variables seulement, aucune valeur.
+  - Résumé corrigé : Search Console ne figure plus dans les actions à faire (déjà faite le
+    30/11/2026).
 
 - 30/11/2026 — **Liens Modèles de CV, Conseils et Test ATS gratuit dans l'en-tête (ADR-054)**.
   - D'abord livrés sur une deuxième ligne (`0f69560`) : refusé par l'utilisateur. Ils sont
