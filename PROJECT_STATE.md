@@ -128,9 +128,9 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
   - Résumé corrigé : Search Console ne figure plus dans les actions à faire (déjà faite le
     30/11/2026).
   - Version sans rien de propre au projet, à copier dans les prochains projets (demande de
-    l'utilisateur) : `docs/kit-acquisition-reutilisable.md`. Fiche du projet à remplir,
-    tableau d'état, ordre de mise en place, 28 fiches, conventions `utm_source`, kit de
-    lancement, cadre légal et modèles de code (Next.js, Supabase).
+    l'utilisateur) : `docs/kit-acquisition-reutilisable.md`. Réduit à sa demande aux
+    indications pour l'IA, sans code : principes, tableau d'état, ordre de mise en place,
+    28 fiches, convention `utm_source`, cadre légal, variables et comptes.
 
 - 30/11/2026 — **En-tête d'un compte connecté sans défilement horizontal (ADR-055)**.
   - Version compacte selon la langue : icônes seules pour « Mes CV » et « Mon compte », code
