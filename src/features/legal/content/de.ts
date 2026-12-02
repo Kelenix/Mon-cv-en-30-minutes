@@ -174,6 +174,7 @@ export const de: LegalContent = {
             "Verhinderung von Missbrauch und Überwachung der Kosten des Dienstes: berechtigtes Interesse.",
             "Interne Besuchs- und Herkunftsstatistiken (verweisende Website oder Kampagne, Land, Anzahl der Registrierungen, Lebensläufe und Käufe je Herkunft), anonym und ohne Verbindung zu Ihrem Konto: berechtigtes Interesse.",
             "Reichweitenmessung der Seiten mit SaasClair (Seitenaufrufe, verweisende Website oder Kampagne, Bildschirmbreite), ohne Cookies, ohne IP-Adresse und ohne Verbindung zu Ihrem Konto: berechtigtes Interesse.",
+            "Verknüpfung Ihrer Registrierung und Ihrer Zahlungen mit ihrer Herkunft in SaasClair anhand eines nicht umkehrbaren Fingerabdrucks Ihrer E-Mail-Adresse: Einwilligung, die Sie jederzeit über den Link „Cookies verwalten“ widerrufen können.",
             "Empfehlungen: Verbindung zwischen Ihrem Konto und dem der Person, die Sie eingeladen hat, um beiden die versprochenen Credits gutzuschreiben: Vertragserfüllung. Diese Person sieht nur die Anzahl der mit ihrem Link erstellten Konten, nie Ihre Identität.",
             "Personalisierte Werbung für Nutzer ohne Abonnement: Einwilligung, die Sie jederzeit widerrufen können.",
           ],
@@ -190,7 +191,7 @@ export const de: LegalContent = {
         {
           title: "Empfänger und Auftragsverarbeiter",
           paragraphs: [
-            "Ihre Daten werden niemals verkauft. Sie werden in unserem Auftrag verarbeitet von: Hostinger (Hosting der Website und der Daten, Europäische Union), Anthropic (Verarbeitung der Texte durch künstliche Intelligenz, um die von Ihnen angeforderten Inhalte zu erstellen), Stripe (Zahlungen), Resend (E-Mail-Versand), Cloudflare (Schutz vor Bots bei der Anmeldung), SaasClair (Reichweitenmessung, Europäische Union) sowie, ausschließlich nach Ihrer Einwilligung, Google (Werbung).",
+            "Ihre Daten werden niemals verkauft. Sie werden in unserem Auftrag verarbeitet von: Hostinger (Hosting der Website und der Daten, Europäische Union), Anthropic (Verarbeitung der Texte durch künstliche Intelligenz, um die von Ihnen angeforderten Inhalte zu erstellen), Stripe (Zahlungen), Resend (E-Mail-Versand), Cloudflare (Schutz vor Bots bei der Anmeldung), SaasClair (Reichweitenmessung und Umsatzstatistiken, Europäische Union) sowie, ausschließlich nach Ihrer Einwilligung, Google (Werbung).",
           ],
         },
         {
@@ -247,7 +248,8 @@ export const de: LegalContent = {
           title: "Cookies zur Reichweitenmessung und für Einladungen",
           paragraphs: [
             "Das Cookie „cv30_arrivee“ speichert 30 Tage lang die Website oder Kampagne, über die Sie gekommen sind, um Registrierungen, Lebensläufe und Käufe je Herkunft anonym zu zählen. Es wird nur von unserer Website gelesen, dient nur diesen Statistiken und wird nie mit Ihrem Konto verknüpft: Es ist einwilligungsfrei. Es wird nicht gesetzt, wenn Ihr Browser das Signal „Do Not Track“ oder „Global Privacy Control“ sendet.",
-            "SaasClair, unser Werkzeug zur Reichweitenmessung, speichert in Ihrem Browser eine zufällige Kennung (lokaler Speicher, kein Cookie) für höchstens 13 Monate, um Seitenaufrufe und ihre Herkunft zu zählen. Es wird keine IP-Adresse gespeichert und diese Kennung wird nie mit Ihrem Konto verknüpft: Sie ist einwilligungsfrei. Das Skript wird nicht geladen, wenn Ihr Browser das Signal „Do Not Track“ oder „Global Privacy Control“ sendet.",
+            "SaasClair, unser Werkzeug zur Reichweitenmessung, speichert in Ihrem Browser eine zufällige Kennung (lokaler Speicher, kein Cookie) für höchstens 13 Monate, um Seitenaufrufe und ihre Herkunft zu zählen. Es wird keine IP-Adresse gespeichert und ohne Ihre Einwilligung wird diese Kennung nie mit Ihrem Konto verknüpft: Sie ist einwilligungsfrei. Das Skript wird nicht geladen, wenn Ihr Browser das Signal „Do Not Track“ oder „Global Privacy Control“ sendet.",
+            "Wenn Sie im Banner „Herkunftsmessung“ zustimmen, verknüpft SaasClair außerdem Ihre Registrierung und Ihre Zahlungen mit der verweisenden Website oder Kampagne, anhand eines nicht umkehrbaren Fingerabdrucks (SHA-256) Ihrer E-Mail-Adresse, nie der Adresse selbst. Ihre Wahl wird sechs Monate gespeichert; Sie können sie jederzeit über den Link „Cookies verwalten“ ändern.",
             "Das Cookie „cv30_parrain“ wird nur gesetzt, wenn Sie eine Einladung annehmen: Es speichert sie 30 Tage lang, bis Sie Ihr Konto erstellt haben, und wird dann gelöscht.",
           ],
         },

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { measurementConsentStore } from "@/features/acquisition/presentation/measurement-consent-store";
 import { Link } from "@/i18n/navigation";
 import type { AdsConfig } from "../config";
 import { consentStore, useConsent } from "./consent-store";
@@ -49,17 +50,21 @@ export function SimulatedConsentBanner() {
   );
 }
 
-/** Lien « Gérer les cookies » du pied de page : rouvre le choix à tout moment (US-32 c.3). */
-export function ManageCookiesButton({ config }: { config: AdsConfig }) {
+/**
+ * Lien « Gérer les cookies » du pied de page : rouvre à tout moment le choix de la mesure de
+ * provenance (ADR-057) et, si les publicités sont actives, celui des publicités (US-32 c.3).
+ */
+export function ManageCookiesButton({ config }: { config: AdsConfig | null }) {
   const t = useTranslations("ads.consent");
   return (
     <button
       type="button"
-      onClick={() =>
-        config.mode === "simulation"
-          ? consentStore.manage()
-          : void showGoogleConsentChoices(config.publisherId)
-      }
+      onClick={() => {
+        measurementConsentStore.manage();
+        if (!config) return;
+        if (config.mode === "simulation") consentStore.manage();
+        else void showGoogleConsentChoices(config.publisherId);
+      }}
       className="inline-flex min-h-11 items-center text-sm text-foreground underline-offset-4 hover:underline"
     >
       {t("manage")}

@@ -9,6 +9,7 @@ import { ViewTransition } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { env } from "@/core/env";
+import { MeasurementConsentBanner } from "@/features/acquisition/presentation/measurement-consent";
 import { SAASCLAIR_LOADER } from "@/features/acquisition/saasclair";
 import { adsConfig } from "@/features/ads/audience";
 import {
@@ -20,12 +21,13 @@ import { NAV_TRANSITION } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-// Traductions des composants client communs à toutes les pages (en-tête, page d'erreur).
+// Traductions des composants client communs à toutes les pages (en-tête, page d'erreur, bandeaux).
 const CLIENT_NAMESPACES = [
   "locales",
   "languageSwitcher",
   "error",
   "ads",
+  "measurement",
 ] as const;
 
 // Poppins servie par le site (aucune requête vers Google à l'exécution). Seul le sous-ensemble
@@ -87,10 +89,9 @@ export default async function LocaleLayout({
               {children}
             </main>
           </ViewTransition>
-          <SiteFooter
-            cookieChoices={ads ? <ManageCookiesButton config={ads} /> : null}
-          />
+          <SiteFooter cookieChoices={<ManageCookiesButton config={ads} />} />
           {ads?.mode === "simulation" ? <SimulatedConsentBanner /> : null}
+          <MeasurementConsentBanner />
         </NextIntlClientProvider>
         <Script id="saasclair" strategy="afterInteractive">
           {SAASCLAIR_LOADER}

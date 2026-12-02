@@ -174,6 +174,7 @@ export const en: LegalContent = {
             "Abuse prevention and monitoring of service costs: legitimate interest.",
             "Internal visit and origin statistics (referring site or campaign, country, number of sign-ups, CVs and purchases per origin), anonymous and not linked to your account: legitimate interest.",
             "Page audience measurement with SaasClair (page views, referring site or campaign, screen width), without cookies, without IP address and not linked to your account: legitimate interest.",
+            "Linking your sign-up and payments to where they came from in SaasClair, using a one-way fingerprint of your email address: consent, which you can withdraw at any time with the “Manage cookies” link.",
             "Referrals: the link between your account and your referrer's, to give each of you the promised credits: performance of the contract. Your referrer only sees the number of accounts created with their link, never your identity.",
             "Personalised advertising for users without a subscription: consent, which you can withdraw at any time.",
           ],
@@ -190,7 +191,7 @@ export const en: LegalContent = {
         {
           title: "Recipients and processors",
           paragraphs: [
-            "Your data is never sold. It is processed on our behalf by: Hostinger (website and data hosting, European Union), Anthropic (artificial intelligence processing of text to produce the content you request), Stripe (payments), Resend (email delivery), Cloudflare (bot protection at sign-in), SaasClair (audience measurement, European Union) and, only with your consent, Google (advertising).",
+            "Your data is never sold. It is processed on our behalf by: Hostinger (website and data hosting, European Union), Anthropic (artificial intelligence processing of text to produce the content you request), Stripe (payments), Resend (email delivery), Cloudflare (bot protection at sign-in), SaasClair (audience measurement and revenue statistics, European Union) and, only with your consent, Google (advertising).",
           ],
         },
         {
@@ -247,7 +248,8 @@ export const en: LegalContent = {
           title: "Audience measurement and invitation cookies",
           paragraphs: [
             "The “cv30_arrivee” cookie keeps, for 30 days, the site or campaign you came from, to count sign-ups, CVs and purchases per origin anonymously. It is only read by our website, is only used for these statistics and is never linked to your account: it is exempt from consent. It is not set if your browser sends a “Do Not Track” or “Global Privacy Control” signal.",
-            "SaasClair, our audience measurement tool, keeps a random identifier in your browser (local storage, not a cookie) for up to 13 months, to count page views and where they come from. No IP address is recorded and this identifier is never linked to your account: it is exempt from consent. The script is not loaded if your browser sends a “Do Not Track” or “Global Privacy Control” signal.",
+            "SaasClair, our audience measurement tool, keeps a random identifier in your browser (local storage, not a cookie) for up to 13 months, to count page views and where they come from. No IP address is recorded and, without your consent, this identifier is never linked to your account: it is exempt from consent. The script is not loaded if your browser sends a “Do Not Track” or “Global Privacy Control” signal.",
+            "If you accept it in the “Where sign-ups come from” banner, SaasClair also links your sign-up and payments to the referring site or campaign, using a one-way fingerprint (SHA-256) of your email address, never the address itself. Your choice is kept for six months; you can change it at any time with the “Manage cookies” link.",
             "The “cv30_parrain” cookie is only set if you accept an invitation: it keeps it for 30 days, while you create your account, and is then erased.",
           ],
         },

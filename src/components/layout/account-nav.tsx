@@ -7,6 +7,7 @@ import {
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
+import { SaasClairIdentify } from "@/features/acquisition/presentation/measurement-consent";
 import { isAdminEmail } from "@/features/admin/admins";
 import { getCurrentUser } from "@/features/auth/session";
 import { CreditsBadge } from "@/features/credits/presentation/credits-badge";
@@ -67,6 +68,9 @@ export async function AccountNav() {
   const labelClass = LABEL_HIDDEN_BELOW[(await getLocale()) as AppLocale];
   return (
     <>
+      {user.email ? (
+        <SaasClairIdentify userId={user.id} email={user.email} />
+      ) : null}
       <Link href="/cv" className={desktopLinkClass}>
         <FileTextIcon aria-hidden="true" />
         <span className={labelClass}>{t("nav.myCvs")}</span>

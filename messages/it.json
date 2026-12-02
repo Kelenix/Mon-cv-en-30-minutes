@@ -942,6 +942,13 @@
       "unanswered": "Nessuna risposta a questa domanda."
     }
   },
+  "measurement": {
+    "title": "Misura della provenienza",
+    "text": "Con il tuo consenso, il nostro strumento di misura SaasClair collega la tua iscrizione e i tuoi pagamenti al sito o alla campagna da cui sei arrivato, tramite un'impronta irreversibile del tuo indirizzo e-mail (mai l'indirizzo stesso). Senza consenso, le visite sono contate solo in forma anonima.",
+    "more": "Scopri di più",
+    "accept": "Accetta",
+    "refuse": "Rifiuta"
+  },
   "ads": {
     "label": "Pubblicità",
     "consent": {

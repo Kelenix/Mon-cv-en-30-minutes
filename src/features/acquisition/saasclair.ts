@@ -1,8 +1,8 @@
 // Mesure d'audience SaasClair (ADR-056) : pages vues et provenance, sans cookie ni adresse IP.
-// Sans empreinte d'e-mail (`data-identify="off"`) : rien n'est relié à un compte, ce qui garde la
-// dispense de consentement (ADR-052). Script non chargé pour un robot ni pour un navigateur qui
-// demande à ne pas être suivi (Do Not Track, Global Privacy Control), comme le cookie de
-// provenance du site.
+// Détection automatique des e-mails coupée (`data-identify="off"`) : un compte n'est relié à sa
+// provenance qu'avec l'accord du bandeau « Mesure de provenance » (ADR-057). Script non chargé
+// pour un robot ni pour un navigateur qui demande à ne pas être suivi (Do Not Track, Global
+// Privacy Control), comme le cookie de provenance du site.
 
 export const SAASCLAIR_ORIGIN = "https://saasclair.com";
 const SAASCLAIR_SITE_ID = "71559784";
@@ -16,5 +16,8 @@ export const SAASCLAIR_LOADER = `(function () {
   s.src = "${SAASCLAIR_ORIGIN}/s.js";
   s.dataset.site = "${SAASCLAIR_SITE_ID}";
   s.dataset.identify = "off";
+  s.onload = function () {
+    window.dispatchEvent(new Event("saasclair:ready"));
+  };
   document.head.appendChild(s);
 })();`;

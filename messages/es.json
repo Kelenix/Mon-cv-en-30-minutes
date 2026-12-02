@@ -942,6 +942,13 @@
       "unanswered": "Sin respuesta a esta pregunta."
     }
   },
+  "measurement": {
+    "title": "Medición de la procedencia",
+    "text": "Con tu consentimiento, nuestra herramienta de medición SaasClair vincula tu registro y tus pagos al sitio o a la campaña que te trajo, mediante una huella irreversible de tu dirección de correo (nunca la dirección en sí). Sin consentimiento, las visitas solo se cuentan de forma anónima.",
+    "more": "Más información",
+    "accept": "Aceptar",
+    "refuse": "Rechazar"
+  },
   "ads": {
     "label": "Publicidad",
     "consent": {

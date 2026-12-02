@@ -174,6 +174,7 @@ export const it: LegalContent = {
             "Prevenzione degli abusi e monitoraggio dei costi del servizio: legittimo interesse.",
             "Statistiche interne sulle visite e sulla provenienza (sito o campagna di provenienza, paese, numero di iscrizioni, CV e acquisti per provenienza), anonime e senza collegamento al Suo account: legittimo interesse.",
             "Misurazione dell'audience delle pagine con SaasClair (pagine visualizzate, sito o campagna di provenienza, larghezza dello schermo), senza cookie, senza indirizzo IP e senza collegamento al Suo account: legittimo interesse.",
+            "Collegamento della Sua iscrizione e dei Suoi pagamenti alla loro provenienza in SaasClair, tramite un'impronta irreversibile del Suo indirizzo e-mail: consenso, che può revocare in qualsiasi momento con il link «Gestisci i cookie».",
             "Inviti: collegamento tra il Suo account e quello di chi La ha invitata, per accreditare a ciascuno i crediti promessi: esecuzione del contratto. Chi La ha invitata vede solo il numero di account creati con il suo link, mai la Sua identità.",
             "Pubblicità personalizzata per gli utenti senza abbonamento: consenso, che può revocare in qualsiasi momento.",
           ],
@@ -190,7 +191,7 @@ export const it: LegalContent = {
         {
           title: "Destinatari e responsabili del trattamento",
           paragraphs: [
-            "I Suoi dati non vengono mai venduti. Sono trattati, per nostro conto, da: Hostinger (hosting del sito e dei dati, Unione europea), Anthropic (elaborazione dei testi tramite intelligenza artificiale per produrre i contenuti da Lei richiesti), Stripe (pagamenti), Resend (invio delle e-mail), Cloudflare (protezione dai bot all'accesso), SaasClair (misurazione dell'audience, Unione europea) e, solo previo Suo consenso, Google (pubblicità).",
+            "I Suoi dati non vengono mai venduti. Sono trattati, per nostro conto, da: Hostinger (hosting del sito e dei dati, Unione europea), Anthropic (elaborazione dei testi tramite intelligenza artificiale per produrre i contenuti da Lei richiesti), Stripe (pagamenti), Resend (invio delle e-mail), Cloudflare (protezione dai bot all'accesso), SaasClair (misurazione dell'audience e statistiche sui ricavi, Unione europea) e, solo previo Suo consenso, Google (pubblicità).",
           ],
         },
         {
@@ -247,7 +248,8 @@ export const it: LegalContent = {
           title: "Cookie di misurazione dell'audience e di invito",
           paragraphs: [
             "Il cookie «cv30_arrivee» conserva per 30 giorni il sito o la campagna da cui è arrivato, per contare in modo anonimo iscrizioni, CV e acquisti per provenienza. È letto solo dal nostro sito, serve solo a queste statistiche e non è mai collegato al Suo account: è esente dal consenso. Non viene installato se il Suo browser invia il segnale «Do Not Track» o «Global Privacy Control».",
-            "SaasClair, il nostro strumento di misurazione dell'audience, conserva nel Suo browser un identificativo casuale (archiviazione locale, non un cookie) per 13 mesi al massimo, per contare le pagine visualizzate e la loro provenienza. Nessun indirizzo IP viene registrato e questo identificativo non è mai collegato al Suo account: è esente dal consenso. Lo script non viene caricato se il Suo browser invia il segnale «Do Not Track» o «Global Privacy Control».",
+            "SaasClair, il nostro strumento di misurazione dell'audience, conserva nel Suo browser un identificativo casuale (archiviazione locale, non un cookie) per 13 mesi al massimo, per contare le pagine visualizzate e la loro provenienza. Nessun indirizzo IP viene registrato e, senza il Suo consenso, questo identificativo non è mai collegato al Suo account: è esente dal consenso. Lo script non viene caricato se il Suo browser invia il segnale «Do Not Track» o «Global Privacy Control».",
+            "Se lo accetta nel banner «Misura della provenienza», SaasClair collega anche la Sua iscrizione e i Suoi pagamenti al sito o alla campagna di provenienza, tramite un'impronta irreversibile (SHA-256) del Suo indirizzo e-mail, mai l'indirizzo stesso. La Sua scelta è conservata per sei mesi; può modificarla in qualsiasi momento con il link «Gestisci i cookie».",
             "Il cookie «cv30_parrain» viene installato solo se accetta un invito: lo conserva per 30 giorni, il tempo di creare il Suo account, poi viene cancellato.",
           ],
         },

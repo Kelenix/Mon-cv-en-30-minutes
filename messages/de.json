@@ -942,6 +942,13 @@
       "unanswered": "Keine Antwort auf diese Frage."
     }
   },
+  "measurement": {
+    "title": "Herkunftsmessung",
+    "text": "Mit deiner Zustimmung verknüpft unser Messwerkzeug SaasClair deine Registrierung und deine Zahlungen mit der Website oder Kampagne, über die du gekommen bist, anhand eines nicht umkehrbaren Fingerabdrucks deiner E-Mail-Adresse (nie der Adresse selbst). Ohne Zustimmung werden Besuche nur anonym gezählt.",
+    "more": "Mehr erfahren",
+    "accept": "Akzeptieren",
+    "refuse": "Ablehnen"
+  },
   "ads": {
     "label": "Werbung",
     "consent": {

@@ -942,6 +942,13 @@
       "unanswered": "You didn't answer this question."
     }
   },
+  "measurement": {
+    "title": "Where sign-ups come from",
+    "text": "With your consent, our measurement tool SaasClair links your sign-up and payments to the site or campaign that brought you here, using a one-way fingerprint of your email address (never the address itself). Without consent, visits are only counted anonymously.",
+    "more": "Learn more",
+    "accept": "Accept",
+    "refuse": "Decline"
+  },
   "ads": {
     "label": "Advertisement",
     "consent": {

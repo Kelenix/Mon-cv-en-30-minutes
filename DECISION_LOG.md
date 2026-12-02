@@ -6,6 +6,44 @@
 
 ---
 
+## ADR-057 — Bandeau « Mesure de provenance » : relier les inscrits dans SaasClair avec accord
+
+- **Date** : 02/12/2026
+- **Statut** : Accepté (demande de l'utilisateur : un bandeau de consentement pour que SaasClair
+  relie les inscrits et les revenus Stripe aux canaux)
+- **Décideurs** : l'utilisateur (bandeau pour tous les visiteurs) et Claude (fonctionnement)
+- **Décision** :
+  - la mesure d'audience d'ADR-056 reste sans accord, et le bandeau ne demande que le
+    rattachement : un refus ne coupe pas les statistiques anonymes ;
+  - bandeau en bas de page, en fondu, à la première visite : « Accepter » et « Refuser » au même
+    niveau, lien vers la page Cookies ;
+  - choix gardé six mois dans le navigateur, puis redemandé ;
+  - « Gérer les cookies » toujours présent en pied de page ; il rouvre le bandeau ;
+  - aucun bandeau pour un robot, ni avec « Do Not Track » ou « Global Privacy Control » : le
+    script n'est alors pas chargé ;
+  - avec accord, un compte connecté (hors administrateur) est relié une fois par navigateur avec
+    `saasclair("identify", email)`. Le script SaasClair n'envoie que l'empreinte SHA-256 de
+    l'e-mail ;
+  - la détection automatique des formulaires reste coupée (`data-identify="off"`) : aucun e-mail
+    saisi n'est lu sans accord ;
+  - Confidentialité et Cookies dans les 5 langues : finalité sur consentement, SaasClair aussi
+    pour les statistiques de revenus.
+- **Alternatives écartées** :
+  - tout SaasClair derrière le bandeau : on perdrait les visites de ceux qui refusent, alors que
+    la mesure anonyme est dispensée de consentement ;
+  - accord demandé seulement à l'inscription : moins gênant, mais l'utilisateur a demandé un
+    bandeau pour tous les visiteurs ;
+  - laisser SaasClair détecter les formulaires : il lirait l'e-mail saisi avant tout accord.
+- **Conséquences** :
+  - en mode publicitaire, « Gérer les cookies » rouvre aussi le choix des publicités. Le
+    bandeau certifié de Google s'ouvre au centre, sans chevauchement ;
+  - un retrait d'accord arrête les envois suivants, sans effacer ce que SaasClair a déjà relié ;
+  - les tests e2e se présentent comme un visiteur ordinaire et remplacent le script SaasClair
+    par un double.
+- **Impact** : légal (moyen), produit (faible), technique (faible).
+
+---
+
 ## ADR-056 — Mesure d'audience SaasClair, sans empreinte d'e-mail
 
 - **Date** : 02/12/2026

@@ -22,7 +22,7 @@ const FOOTER_LINKS = [
 /** Domaine écrit en toutes lettres (ADR-053) : sans lui, une recherche du domaine ne trouve aucun mot. */
 const SITE_HOST = new URL(env.NEXT_PUBLIC_SITE_URL).host;
 
-/** `cookieChoices` : lien « Gérer les cookies » quand des publicités sont possibles (US-32 c.3). */
+/** `cookieChoices` : lien « Gérer les cookies » (mesure de provenance, ADR-057 ; publicités, US-32 c.3). */
 export function SiteFooter({ cookieChoices }: { cookieChoices?: ReactNode }) {
   const t = useTranslations();
   const locale = useLocale();

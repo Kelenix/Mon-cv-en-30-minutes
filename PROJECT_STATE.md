@@ -119,6 +119,19 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
 
 ## Journal de session (résumé court, le plus récent en haut)
 
+- 02/12/2026 — **Bandeau « Mesure de provenance » (ADR-057)**, sur demande de l'utilisateur.
+  - Avec accord, SaasClair relie le compte connecté à sa provenance. Il n'envoie que l'empreinte
+    de l'e-mail. Choix gardé six mois ; « Gérer les cookies » toujours en pied de page.
+  - Vérifié en local :
+    - lint, types, format, 197 tests unitaires ;
+    - test e2e du bandeau sur ordinateur, accessibilité comprise ;
+    - rendu à 1440 px et 375 px.
+  - Pas lancés en local : les deux tests e2e avec création de compte. La base Supabase locale
+    répondait pour le projet Foliorive. La CI les passe.
+  - En production (`24428b1`) : script SaasClair chargé et visite envoyée, sans erreur de CSP.
+    Le vérificateur de SaasClair ne voit pas la ligne dans le code de la page, car elle est
+    chargée par script ; la première visite confirme l'installation.
+
 - 02/12/2026 — **Mesure d'audience SaasClair (ADR-056)**, sur demande de l'utilisateur.
   - Script chargé sur toutes les pages publiques, sans empreinte d'e-mail
     (`data-identify="off"`). Pas chargé pour un robot ni avec « Do Not Track » ou « Global
