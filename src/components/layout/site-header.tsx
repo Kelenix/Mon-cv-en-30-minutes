@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { GUIDE_LOCALES } from "@/features/guides/catalog";
 import { Link } from "@/i18n/navigation";
-import type { AppPathname } from "@/i18n/routing";
+import type { AppLocale, AppPathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { AccountNav, AccountNavFallback } from "./account-nav";
 import { LanguageSwitcher } from "./language-switcher";
@@ -15,6 +15,19 @@ const CONTENT_LINKS = [
   { href: "/conseils", label: "guides" },
   { href: "/test-cv-ats", label: "atsCheck" },
 ] as const satisfies readonly { href: AppPathname; label: string }[];
+
+/**
+ * Place minimale pour afficher ces liens : leur largeur dans chaque langue, arrondie au-dessus
+ * (mesurée le 30/11/2026 : 396 px en français, 409 en allemand, 284 à 295 ailleurs). Un test e2e
+ * vérifie que les liens tiennent dans ce seuil.
+ */
+const SHOW_LINKS_FROM: Record<AppLocale, string> = {
+  fr: "@min-[25rem]:flex",
+  de: "@min-[26rem]:flex",
+  en: "@min-[19rem]:flex",
+  it: "@min-[19rem]:flex",
+  es: "@min-[19rem]:flex",
+};
 
 export function SiteHeader() {
   const t = useTranslations("nav");
@@ -36,7 +49,9 @@ export function SiteHeader() {
           // (8 px, puis 16 px) ; la marge intérieure évite de rogner leur contour de focus.
           className="@container min-w-0 flex-1 overflow-hidden px-1 py-1 sm:ml-2"
         >
-          <ul className="hidden items-center gap-1 @min-[25rem]:flex">
+          <ul
+            className={cn("hidden items-center gap-1", SHOW_LINKS_FROM[locale])}
+          >
             {CONTENT_LINKS.filter(
               (link) =>
                 link.href !== "/conseils" || GUIDE_LOCALES.includes(locale),

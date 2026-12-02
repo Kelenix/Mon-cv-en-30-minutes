@@ -375,6 +375,33 @@ test.describe("Référencement (US-39)", () => {
     await expect(page.getByRole("contentinfo")).toContainText(host);
   });
 
+  test("les liens de contenu de l'en-tête tiennent dans la place prévue pour leur langue (ADR-054)", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "liens affichés sur grand écran seulement");
+    await page.setViewportSize({ width: 1920, height: 900 });
+
+    for (const locale of LOCALES) {
+      await page.goto(`/${locale}`);
+      const links = page
+        .getByRole("navigation", { name: CATALOGS[locale].nav.resources })
+        .locator("ul");
+      await expect(links).toBeVisible();
+      // Largeur mesurée avec la police du site, pas celle de repli.
+      await page.evaluate(() => document.fonts.ready);
+
+      const { width, threshold } = await links.evaluate((ul) => {
+        ul.style.width = "max-content";
+        const natural = ul.getBoundingClientRect().width;
+        ul.style.width = "";
+        const rem = /@min-\[([\d.]+)rem\]/.exec(ul.className)?.[1];
+        return { width: natural, threshold: Number(rem) * 16 };
+      });
+      expect(width, locale).toBeLessThanOrEqual(threshold);
+    }
+  });
+
   test("le plan du site liste les pages publiques dans les 5 langues, sans page privée", async ({
     request,
   }) => {

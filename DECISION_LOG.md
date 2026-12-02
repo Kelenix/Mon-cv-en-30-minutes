@@ -6,6 +6,42 @@
 
 ---
 
+## ADR-056 — Mesure d'audience SaasClair, sans empreinte d'e-mail
+
+- **Date** : 02/12/2026
+- **Statut** : Accepté (demande de l'utilisateur : ajouter le script SaasClair, site 71559784)
+- **Décideurs** : l'utilisateur (outil) et Claude (rôles : sécurité, conformité)
+- **Contexte** : le script lu le 02/12/2026 (`https://saasclair.com/s.js`) compte les pages vues
+  et leur provenance :
+  - sans cookie ni adresse IP ;
+  - avec un identifiant aléatoire gardé 13 mois dans le stockage local ;
+  - avec des envois vers `https://saasclair.com/api/collect`.
+
+  Par défaut, il envoie aussi l'empreinte SHA-256 de l'e-mail saisi dans un formulaire
+  d'inscription, pour relier l'inscrit à sa provenance. ADR-052 a écarté ce rapprochement, qui
+  sort de la dispense de consentement de la CNIL.
+- **Décision** :
+  - script chargé sur toutes les pages par un petit script en ligne
+    (`src/features/acquisition/saasclair.ts`), avec `data-identify="off"` ;
+  - pas chargé pour un robot, ni si le navigateur envoie « Do Not Track » ou « Global Privacy
+    Control », comme le cookie de provenance du site ;
+  - pages d'administration non comptées : elles ont leur propre mise en page ;
+  - CSP : `saasclair.com` ajouté à `script-src` et `connect-src` ;
+  - Confidentialité et Cookies dans les 5 langues : finalité, durée (25 mois), sous-traitant et
+    identifiant du stockage local.
+- **Alternatives écartées** :
+  - ligne collée telle quelle : empreinte d'e-mail envoyée sans consentement ;
+  - empreinte d'e-mail avec un bandeau de consentement : bandeau pour tous les visiteurs, alors
+    que le site s'en passe aujourd'hui (hors mode publicitaire). À rouvrir si l'utilisateur veut
+    relier les revenus Stripe aux canaux dans SaasClair.
+- **Conséquences** :
+  - en local, en CI et pour les robots, rien n'est envoyé ;
+  - la formulation de dispense de consentement, en particulier pour l'Allemagne et l'Italie, est
+    à faire relire par le juriste (tâche 12).
+- **Impact** : légal (moyen), technique (faible).
+
+---
+
 ## ADR-055 — En-tête d'un compte connecté : version compacte selon la langue
 
 - **Date** : 30/11/2026
@@ -51,16 +87,23 @@
   Avec ces liens, la barre déborde de 161 px en allemand à 1280 px.
 - **Décision** :
   - Modèles de CV, Conseils et Test ATS gratuit juste après le logo, en texte normal ;
-  - affichés seulement quand l'espace libre atteint 25rem (400 px). Une requête de conteneur
-    le mesure, donc sans script : rien ne déborde, quels que soient la langue et le compte ;
+  - affichés seulement quand l'espace libre atteint leur largeur dans la langue de la page :
+    25rem en français, 26rem en allemand, 19rem ailleurs. Une requête de conteneur le mesure,
+    donc sans script : rien ne déborde, quels que soient la langue et le compte. Un test e2e
+    vérifie que les liens tiennent dans ces seuils ;
+  - masqués, ils ne laissent que l'écart d'origine entre le logo et la navigation. Une première
+    version ajoutait 24 px et faisait déborder l'en-tête d'un compte connecté à 1024 px : CI
+    rouge sur `6280141`, rien n'avait été mis en ligne ;
   - sinon, ils restent dans le pied de page, comme « Tarifs » sur mobile ;
   - « Conseils » seulement dans les langues qui ont des articles.
-- **Mesuré** :
-  - visiteur : dès 1280 px en français, anglais et italien ; dès 1366 px en espagnol ; dès
-    1440 px en allemand ;
-  - administrateur : dès 1366 px en français ;
-  - compte utilisateur connecté (« Mes CV », solde, « Mon compte ») : seulement sur grand écran,
-    vers 1600 à 1900 px selon le solde.
+- **Mesuré** (connecté : mesures réelles avec la base locale) :
+  - visiteur : dès 1280 px dans toutes les langues sauf l'allemand (1440 px) ;
+  - compte connecté : dès 1440 px en français, espagnol, anglais et italien. En allemand, jamais
+    jusqu'à 1920 px : « Meine Lebensläufe » et « Mein Konto » prennent la place ;
+  - administrateur : moins de boutons qu'un compte, donc au moins aussi tôt.
+- **Constat hors de ce changement** : connecté, l'en-tête débordait déjà de 177 px en allemand
+  et de 2 px en italien à 1024 px, aussi avec l'en-tête d'avant ces liens. Corrigé par
+  ADR-055, qui ne change rien au-dessus de 1280 px : les mesures ci-dessus restent valables.
 - **Alternatives écartées** :
   - deuxième ligne sous le logo : refusée par l'utilisateur ;
   - seuil d'écran fixe (1280 px) : déborde en allemand et une fois connecté ;

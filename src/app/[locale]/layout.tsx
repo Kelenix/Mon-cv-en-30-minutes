@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { locale as getRootLocale } from "next/root-params";
+import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { ViewTransition } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { env } from "@/core/env";
+import { SAASCLAIR_LOADER } from "@/features/acquisition/saasclair";
 import { adsConfig } from "@/features/ads/audience";
 import {
   ManageCookiesButton,
@@ -90,6 +92,9 @@ export default async function LocaleLayout({
           />
           {ads?.mode === "simulation" ? <SimulatedConsentBanner /> : null}
         </NextIntlClientProvider>
+        <Script id="saasclair" strategy="afterInteractive">
+          {SAASCLAIR_LOADER}
+        </Script>
       </body>
     </html>
   );

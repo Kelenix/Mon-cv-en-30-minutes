@@ -173,6 +173,7 @@ export const it: LegalContent = {
             "Fatturazione e obblighi contabili: obbligo di legge.",
             "Prevenzione degli abusi e monitoraggio dei costi del servizio: legittimo interesse.",
             "Statistiche interne sulle visite e sulla provenienza (sito o campagna di provenienza, paese, numero di iscrizioni, CV e acquisti per provenienza), anonime e senza collegamento al Suo account: legittimo interesse.",
+            "Misurazione dell'audience delle pagine con SaasClair (pagine visualizzate, sito o campagna di provenienza, larghezza dello schermo), senza cookie, senza indirizzo IP e senza collegamento al Suo account: legittimo interesse.",
             "Inviti: collegamento tra il Suo account e quello di chi La ha invitata, per accreditare a ciascuno i crediti promessi: esecuzione del contratto. Chi La ha invitata vede solo il numero di account creati con il suo link, mai la Sua identità.",
             "Pubblicità personalizzata per gli utenti senza abbonamento: consenso, che può revocare in qualsiasi momento.",
           ],
@@ -182,14 +183,14 @@ export const it: LegalContent = {
           paragraphs: [
             "I dati dell'account, i CV e i contenuti generati sono conservati fino alla cancellazione dell'account, oppure per tre anni di inattività; un'e-mail La avvisa trenta giorni prima della cancellazione automatica.",
             "L'indirizzo IP sottoposto a hash viene cancellato dopo trenta giorni; gli eventi tecnici di pagamento dopo novanta giorni. Le fatture sono conservate da Stripe per la durata prevista dalla legge.",
-            "Dopo la cancellazione di un account, vengono conservati solo l'importo e la data dei pagamenti e il costo delle operazioni, senza alcun collegamento con Lei, a fini contabili e statistici. Le statistiche sulle visite sono conservate per venticinque mesi; la provenienza di un pagamento viene cancellata appena è conteggiato, al più tardi dopo due giorni.",
+            "Dopo la cancellazione di un account, vengono conservati solo l'importo e la data dei pagamenti e il costo delle operazioni, senza alcun collegamento con Lei, a fini contabili e statistici. Le statistiche sulle visite, comprese quelle di SaasClair, sono conservate per venticinque mesi; la provenienza di un pagamento viene cancellata appena è conteggiato, al più tardi dopo due giorni.",
             "Prima della creazione del Suo account, le Sue risposte alle cinque domande sono salvate esclusivamente nel Suo browser e vengono cancellate non appena il Suo CV viene salvato.",
           ],
         },
         {
           title: "Destinatari e responsabili del trattamento",
           paragraphs: [
-            "I Suoi dati non vengono mai venduti. Sono trattati, per nostro conto, da: Hostinger (hosting del sito e dei dati, Unione europea), Anthropic (elaborazione dei testi tramite intelligenza artificiale per produrre i contenuti da Lei richiesti), Stripe (pagamenti), Resend (invio delle e-mail), Cloudflare (protezione dai bot all'accesso) e, solo previo Suo consenso, Google (pubblicità).",
+            "I Suoi dati non vengono mai venduti. Sono trattati, per nostro conto, da: Hostinger (hosting del sito e dei dati, Unione europea), Anthropic (elaborazione dei testi tramite intelligenza artificiale per produrre i contenuti da Lei richiesti), Stripe (pagamenti), Resend (invio delle e-mail), Cloudflare (protezione dai bot all'accesso), SaasClair (misurazione dell'audience, Unione europea) e, solo previo Suo consenso, Google (pubblicità).",
           ],
         },
         {
@@ -246,6 +247,7 @@ export const it: LegalContent = {
           title: "Cookie di misurazione dell'audience e di invito",
           paragraphs: [
             "Il cookie «cv30_arrivee» conserva per 30 giorni il sito o la campagna da cui è arrivato, per contare in modo anonimo iscrizioni, CV e acquisti per provenienza. È letto solo dal nostro sito, serve solo a queste statistiche e non è mai collegato al Suo account: è esente dal consenso. Non viene installato se il Suo browser invia il segnale «Do Not Track» o «Global Privacy Control».",
+            "SaasClair, il nostro strumento di misurazione dell'audience, conserva nel Suo browser un identificativo casuale (archiviazione locale, non un cookie) per 13 mesi al massimo, per contare le pagine visualizzate e la loro provenienza. Nessun indirizzo IP viene registrato e questo identificativo non è mai collegato al Suo account: è esente dal consenso. Lo script non viene caricato se il Suo browser invia il segnale «Do Not Track» o «Global Privacy Control».",
             "Il cookie «cv30_parrain» viene installato solo se accetta un invito: lo conserva per 30 giorni, il tempo di creare il Suo account, poi viene cancellato.",
           ],
         },

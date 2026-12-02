@@ -119,6 +119,13 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
 
 ## Journal de session (résumé court, le plus récent en haut)
 
+- 02/12/2026 — **Mesure d'audience SaasClair (ADR-056)**, sur demande de l'utilisateur.
+  - Script chargé sur toutes les pages publiques, sans empreinte d'e-mail
+    (`data-identify="off"`). Pas chargé pour un robot ni avec « Do Not Track » ou « Global
+    Privacy Control ».
+  - CSP ouverte à `saasclair.com` ; Confidentialité et Cookies complétées dans les 5 langues.
+  - Seuil d'affichage des liens de l'en-tête par langue (ADR-054), gardé par un test e2e.
+
 - 01/12/2026 — **Inventaire des canaux d'acquisition (`docs/canaux-acquisition.md`)**, pour
   les reproduire sur les prochains projets. 28 canaux, chacun avec sa partie réutilisable, ses
   fichiers et variables dans ce projet, sa mesure et son état : 20 en place, 7 en attente d'un
@@ -150,8 +157,13 @@ Détail dans `docs/PLAN_DE_REALISATION.md` §10 et `DECISION_LOG.md` (ADR-006).
   - Vérifié :
     - lint, types, format, 194 tests unitaires, 60 tests e2e de la vitrine (ordinateur et
       mobile) ;
-    - place mesurée de 1280 à 1920 px dans les 5 langues, en visiteur et avec les liens d'un
-      compte simulés. Aucun débordement.
+    - place mesurée de 1024 à 1920 px dans les 5 langues, en visiteur et avec un vrai compte
+      connecté (base locale). Aucun débordement dû aux liens.
+  - CI rouge sur `6280141`, rien mis en ligne : la barre d'un compte connecté débordait à
+    1024 px. Corrigé : les liens masqués ne prennent plus de place. Seuil d'affichage par
+    langue, gardé par un test e2e.
+  - Déjà présent, hors de ce changement : connecté, l'en-tête débordait de 177 px en allemand
+    et de 2 px en italien à 1024 px. Corrigé par ADR-055.
 
 - 30/11/2026 — **Nom du site pour Google (ADR-053)**, après la question « pourquoi
   cv30seconde n'apparaît pas dans Google ».

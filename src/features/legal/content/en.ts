@@ -173,6 +173,7 @@ export const en: LegalContent = {
             "Invoicing and accounting obligations: legal obligation.",
             "Abuse prevention and monitoring of service costs: legitimate interest.",
             "Internal visit and origin statistics (referring site or campaign, country, number of sign-ups, CVs and purchases per origin), anonymous and not linked to your account: legitimate interest.",
+            "Page audience measurement with SaasClair (page views, referring site or campaign, screen width), without cookies, without IP address and not linked to your account: legitimate interest.",
             "Referrals: the link between your account and your referrer's, to give each of you the promised credits: performance of the contract. Your referrer only sees the number of accounts created with their link, never your identity.",
             "Personalised advertising for users without a subscription: consent, which you can withdraw at any time.",
           ],
@@ -182,14 +183,14 @@ export const en: LegalContent = {
           paragraphs: [
             "Account data, CVs and generated content are kept until the account is deleted, or for three years of inactivity; you will be notified by email thirty days before automatic deletion.",
             "The hashed IP address is erased after thirty days, and technical payment events after ninety days. Invoices are kept by Stripe for the period required by law.",
-            "After an account is deleted, only the amount and date of payments and the cost of operations are kept, with no link to you, for accounting and statistics. Visit statistics are kept for twenty-five months; the origin of a payment is erased as soon as it is counted, after two days at the latest.",
+            "After an account is deleted, only the amount and date of payments and the cost of operations are kept, with no link to you, for accounting and statistics. Visit statistics, including those of SaasClair, are kept for twenty-five months; the origin of a payment is erased as soon as it is counted, after two days at the latest.",
             "Before you create your account, your answers to the five questions are stored only in your browser, then erased as soon as your CV is saved.",
           ],
         },
         {
           title: "Recipients and processors",
           paragraphs: [
-            "Your data is never sold. It is processed on our behalf by: Hostinger (website and data hosting, European Union), Anthropic (artificial intelligence processing of text to produce the content you request), Stripe (payments), Resend (email delivery), Cloudflare (bot protection at sign-in) and, only with your consent, Google (advertising).",
+            "Your data is never sold. It is processed on our behalf by: Hostinger (website and data hosting, European Union), Anthropic (artificial intelligence processing of text to produce the content you request), Stripe (payments), Resend (email delivery), Cloudflare (bot protection at sign-in), SaasClair (audience measurement, European Union) and, only with your consent, Google (advertising).",
           ],
         },
         {
@@ -246,6 +247,7 @@ export const en: LegalContent = {
           title: "Audience measurement and invitation cookies",
           paragraphs: [
             "The “cv30_arrivee” cookie keeps, for 30 days, the site or campaign you came from, to count sign-ups, CVs and purchases per origin anonymously. It is only read by our website, is only used for these statistics and is never linked to your account: it is exempt from consent. It is not set if your browser sends a “Do Not Track” or “Global Privacy Control” signal.",
+            "SaasClair, our audience measurement tool, keeps a random identifier in your browser (local storage, not a cookie) for up to 13 months, to count page views and where they come from. No IP address is recorded and this identifier is never linked to your account: it is exempt from consent. The script is not loaded if your browser sends a “Do Not Track” or “Global Privacy Control” signal.",
             "The “cv30_parrain” cookie is only set if you accept an invitation: it keeps it for 30 days, while you create your account, and is then erased.",
           ],
         },

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { SAASCLAIR_ORIGIN } from "./src/features/acquisition/saasclair";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -15,18 +16,19 @@ const turnstile = process.env.TURNSTILE_SITE_KEY
   : "";
 
 /**
- * Content-Security-Policy (docs/security.md) : ressources du site seulement, plus Supabase ;
+ * Content-Security-Policy (docs/security.md) : ressources du site seulement, plus Supabase et la
+ * mesure d'audience SaasClair (son script et ses envois, ADR-056) ;
  * formulaires vers Supabase puis Google (connexion ; le paiement Stripe est ouvert par script,
  * hors form-action) ; seul cadre permis : Turnstile (anti-robot), s'il est configuré.
  * Les scripts en ligne de Next.js imposent 'unsafe-inline' (pages générées à l'avance, sans nonce).
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${googleAds ? " https:" : turnstile}`,
+  `script-src 'self' 'unsafe-inline' ${SAASCLAIR_ORIGIN}${isDev ? " 'unsafe-eval'" : ""}${googleAds ? " https:" : turnstile}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob:${googleAds ? " https:" : ""}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${supabase}${isDev ? " ws:" : ""}${googleAds ? " https:" : ""}`,
+  `connect-src 'self' ${supabase} ${SAASCLAIR_ORIGIN}${isDev ? " ws:" : ""}${googleAds ? " https:" : ""}`,
   `frame-src ${googleAds ? "https:" : turnstile.trim() || "'none'"}`,
   "worker-src 'self' blob:",
   `form-action 'self' ${supabase} https://accounts.google.com`,
